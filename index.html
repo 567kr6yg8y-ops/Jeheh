@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة المستقبل — سلمان &amp; مآثر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf4ef; --bg-blush: #f3e4de; --rose-deep: #9c5e58;
+      --text-ink: #4a3532; --text-muted: #7c605c; --card-bg: rgba(255, 250, 247, 0.94);
+      --border-soft: rgba(156, 94, 88, 0.22); --ok-bg: #eef7f1; --ok-text: #276749;
+      --no-bg: #fdf0f0; --no-text: #9b2c2c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-blush) 100%);
+      color: var(--text-ink); min-height: 100vh; padding: 28px 16px 60px; line-height: 1.7;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    .card {
+      background: var(--card-bg); border: 1px solid var(--border-soft);
+      border-radius: 24px; padding: 26px 24px; margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(124, 96, 92, 0.1);
+    }
+    header { text-align: center; margin-bottom: 14px; }
+    h1 { font-family: 'Amiri', serif; font-size: clamp(2rem, 5vw, 2.9rem); color: var(--rose-deep); }
+    h2 { font-family: 'Amiri', serif; font-size: 1.7rem; color: var(--rose-deep); margin-bottom: 12px; }
+    .subtitle { color: var(--text-muted); font-size: 0.98rem; }
+    .edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border-soft); background: #fff; color: var(--text-ink);
+      font-family: inherit; font-size: 0.96rem;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .filters, .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      font-family: inherit; cursor: pointer; border-radius: 12px;
+      border: 1px solid var(--border-soft); padding: 9px 14px; font-size: 0.92rem;
+      font-weight: 700; background: #fff; color: var(--text-ink);
+    }
+    button.active, button.primary { background: var(--rose-deep); color: #fff; border-color: var(--rose-deep); }
+    .rsvp-list, .blessings-list { display: grid; gap: 10px; }
+    .item {
+      background: #fffdfb; border: 1px solid var(--border-soft); border-radius: 16px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .pill { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+    .pill.attending { background: var(--ok-bg); color: var(--ok-text); }
+    .pill.declined { background: var(--no-bg); color: var(--no-text); }
+    .meta { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+    .item-actions { display: flex; gap: 6px; align-items: center; }
+    .danger { color: var(--no-text); border-color: rgba(155, 44, 44, 0.25); background: #fff; }
+    .empty { text-align: center; color: var(--text-muted); padding: 24px 12px; font-size: 0.95rem; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--text-ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+      opacity: 0; transition: all 0.25s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <h1>لوحة المستقبل — سلمان &amp; مآثر</h1>
+        <p class="subtitle">تعديل تاريخ العرس وموقع الحضور، ومتابعة قبول أو رفض الدعوات والتبريكات</p>
+      </header>
+      <form id="eventForm">
+        <div class="edit-grid">
+          <div>
+            <label for="eventDateInput">تاريخ العرس (هجري)</label>
+            <input type="text" id="eventDateInput" placeholder="مثال: ١٥ شوال ١٤٤٨ هـ" required />
+          </div>
+          <div>
+            <label for="eventTimeInput">الوقت</label>
+            <input type="text" id="eventTimeInput" placeholder="مثال: ٨:٣٠ مساءً" required />
+          </div>
+          <div>
+            <label for="eventLocationInput">موقع الحضور</label>
+            <input type="text" id="eventLocationInput" placeholder="مثال: بريدة — قاعة الورد" required />
+          </div>
+        </div>
+        <button type="submit" class="primary">حفظ التعديلات</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>قبول ورفض الدعوات</h2>
+      <div class="toolbar">
+        <div class="filters">
+          <button type="button" class="active" data-filter="all">الكل</button>
+          <button type="button" data-filter="attending">المقبولة</button>
+          <button type="button" data-filter="declined">المرفوضة</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="importDemoBtn">بيانات تجريبية</button>
+          <button type="button" class="danger" id="clearRsvpBtn">مسح الردود</button>
+        </div>
+      </div>
+      <div class="rsvp-list" id="rsvpList"></div>
+    </div>
+
+    <div class="card">
+      <h2>التبريكات</h2>
+      <div class="toolbar">
+        <span>الرسائل الواردة للعروسين</span>
+        <div class="actions"><button type="button" class="danger" id="clearBlessingsBtn">مسح التبريكات</button></div>
+      </div>
+      <div class="blessings-list" id="blessingsList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const EVENT_KEY = 'wedding_salman_maather_event_v1';
+    const RSVP_KEY = 'wedding_salman_maather_rsvp_list_v1';
+    const SINGLE_RSVP_KEY = 'wedding_salman_maather_rsvp_v1';
+    const BLESSINGS_KEY = 'wedding_salman_maather_blessings_v1';
+
+    const DEFAULT_EVENT = {
+      dateHijri: '١٥ شوال ١٤٤٨ هـ',
+      time: '٨:٣٠ مساءً',
+      location: 'بريدة — قاعة الورد (القسم النسائي)'
+    };
+
+    let currentFilter = 'all';
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); setTimeout(() => toastEl.classList.remove('show'), 2200); }
+
+    function loadEvent() {
+      try {
+        const raw = localStorage.getItem(EVENT_KEY);
+        if (!raw) return DEFAULT_EVENT;
+        const parsed = JSON.parse(raw);
+        return {
+          dateHijri: parsed.dateHijri || DEFAULT_EVENT.dateHijri,
+          time: parsed.time || DEFAULT_EVENT.time,
+          location: parsed.location || DEFAULT_EVENT.location
+        };
+      } catch (_) {
+        return DEFAULT_EVENT;
+      }
+    }
+
+    function initEventForm() {
+      const ev = loadEvent();
+      document.getElementById('eventDateInput').value = ev.dateHijri;
+      document.getElementById('eventTimeInput').value = ev.time;
+      document.getElementById('eventLocationInput').value = ev.location;
+    }
+
+    document.getElementById('eventForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ev = {
+        dateHijri: document.getElementById('eventDateInput').value.trim() || DEFAULT_EVENT.dateHijri,
+        time: document.getElementById('eventTimeInput').value.trim() || DEFAULT_EVENT.time,
+        location: document.getElementById('eventLocationInput').value.trim() || DEFAULT_EVENT.location
+      };
+      localStorage.setItem(EVENT_KEY, JSON.stringify(ev));
+      showToast('تم حفظ تاريخ العرس وموقع الحضور');
+    });
+
+    function readRsvps() {
+      let list = [];
+      try { const raw = localStorage.getItem(RSVP_KEY); if (raw) list = JSON.parse(raw); } catch (_) {}
+      if (!Array.isArray(list)) list = [];
+      try {
+        const singleRaw = localStorage.getItem(SINGLE_RSVP_KEY);
+        if (singleRaw) {
+          const single = JSON.parse(singleRaw);
+          if (single && single.name && !list.some((x) => x.name === single.name && x.updatedAt === single.updatedAt)) {
+            list.unshift({
+              id: single.updatedAt || String(Date.now()),
+              name: single.name,
+              companions: single.companions === '2' ? '2' : '1',
+              status: single.status === 'declined' ? 'declined' : 'attending',
+              updatedAt: single.updatedAt || new Date().toISOString()
+            });
+          }
+        }
+      } catch (_) {}
+      return list.map((item) => ({ ...item, status: item.status === 'declined' ? 'declined' : 'attending', companions: item.companions === '2' ? '2' : '1' }));
+    }
+
+    function saveRsvps(list) { localStorage.setItem(RSVP_KEY, JSON.stringify(list)); }
+    function readBlessings() {
+      try { const raw = localStorage.getItem(BLESSINGS_KEY); const list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : []; } catch (_) { return []; }
+    }
+    function saveBlessings(list) { localStorage.setItem(BLESSINGS_KEY, JSON.stringify(list)); }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const rsvps = readRsvps();
+      const blessings = readBlessings();
+
+      const filtered = rsvps.filter((r) => currentFilter === 'all' || r.status === currentFilter);
+      const rsvpListEl = document.getElementById('rsvpList');
+      rsvpListEl.innerHTML = !filtered.length
+        ? '<div class="empty">لا توجد ردود مطابقة للعرض حالياً.</div>'
+        : filtered.map((r) => `
+            <div class="item">
+              <div>
+                <strong>${escapeHtml(r.name)}</strong>
+                <div class="meta">المرافقون: ${r.companions === '2' ? 'شخصان' : 'شخص واحد'}</div>
+              </div>
+              <div class="item-actions">
+                <span class="pill ${r.status}">${r.status === 'declined' ? 'رفض الدعوة' : 'قبول الدعوة'}</span>
+                <button type="button" class="danger" onclick="deleteRsvp('${escapeHtml(r.id || r.name)}')">حذف</button>
+              </div>
+            </div>
+          `).join('');
+
+      const blessingsListEl = document.getElementById('blessingsList');
+      blessingsListEl.innerHTML = !blessings.length
+        ? '<div class="empty">لا توجد تبريكات مسجلة حالياً.</div>'
+        : blessings.map((b, idx) => `
+            <div class="item">
+              <div>
+                <strong>${escapeHtml(b.sender)}</strong>
+                <div class="meta">${escapeHtml(b.text)}</div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="danger" onclick="deleteBlessing(${idx})">حذف</button>
+              </div>
+            </div>
+          `).join('');
+    }
+
+    window.deleteRsvp = function(idOrName) { saveRsvps(readRsvps().filter((r) => (r.id || r.name) !== idOrName)); render(); showToast('تم حذف الرد'); };
+    window.deleteBlessing = function(index) { const list = readBlessings(); list.splice(index, 1); saveBlessings(list); render(); showToast('تم حذف التهنئة'); };
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById('importDemoBtn').addEventListener('click', () => {
+      saveRsvps([
+        { id: '1', name: 'نورة العبدالله', companions: '1', status: 'attending', updatedAt: '1448-10-01' },
+        { id: '2', name: 'سارة المحمد', companions: '2', status: 'attending', updatedAt: '1448-10-02' },
+        { id: '3', name: 'ريم السالم', companions: '1', status: 'declined', updatedAt: '1448-10-03' }
+      ]);
+      saveBlessings([
+        { sender: 'نورة العبدالله', text: 'ألف مبروك سلمان ومآثر، بارك الله لكما وجمع بينكما في خير.' },
+        { sender: 'سارة المحمد', text: 'دامت أفراحكما عامرة بالمودة والسكينة.' }
+      ]);
+      render(); showToast('تم تحميل بيانات تجريبية');
+    });
+
+    document.getElementById('clearRsvpBtn').addEventListener('click', () => { saveRsvps([]); localStorage.removeItem(SINGLE_RSVP_KEY); render(); showToast('تم مسح جميع الردود'); });
+    document.getElementById('clearBlessingsBtn').addEventListener('click', () => { saveBlessings([]); render(); showToast('تم مسح جميع التبريكات'); });
+
+    initEventForm();
+    render();
+  </script>
+</body>
+</html>
