@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار كفايات من ص 1 إلى 8</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #10b981;
+      --ok-tx: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-bd: #ef4444;
+      --bad-tx: #991b1b;
+    }
+
+    /* سمات الصفحات الثمانية */
+    .theme-p1 { --accent: #4338ca; --accent-dark: #3730a3; --accent-soft: #eef2ff; --accent-bd: #c7d2fe; }
+    .theme-p2 { --accent: #047857; --accent-dark: #065f46; --accent-soft: #ecfdf5; --accent-bd: #a7f3d0; }
+    .theme-p3 { --accent: #7c3aed; --accent-dark: #6d28d9; --accent-soft: #f5f3ff; --accent-bd: #ddd6fe; }
+    .theme-p4 { --accent: #d97706; --accent-dark: #b45309; --accent-soft: #fffbeb; --accent-bd: #fde68a; }
+    .theme-p5 { --accent: #0f766e; --accent-dark: #115e59; --accent-soft: #f0fdfa; --accent-bd: #99f6e4; }
+    .theme-p6 { --accent: #334155; --accent-dark: #1e293b; --accent-soft: #f1f5f9; --accent-bd: #cbd5e1; }
+    .theme-p7 { --accent: #be123c; --accent-dark: #9f1239; --accent-soft: #fff1f2; --accent-bd: #fecdd3; }
+    .theme-p8 { --accent: #9f1239; --accent-dark: #881337; --accent-soft: #ffe4e6; --accent-bd: #fda4af; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي الثابت */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .student-badge {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { background: var(--surface-2); transform: translateY(-1px); }
+    .btn-danger { border-color: #fecaca; color: #b91c1c; background: #fff5f5; }
+    .btn-primary {
+      background: var(--accent, #4338ca);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .progress-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4338ca, #047857, #7c3aed, #d97706, #0f766e, #334155, #be123c, #881337);
+      transition: width 0.3s ease;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #3730a3 38%, #047857 75%, #9f1239 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2.1rem); font-weight: 900; }
+    .hero p { margin: 0 0 12px; color: rgba(255, 255, 255, 0.92); font-size: 0.98rem; }
+
+    .hero-note {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* شبكة بطاقات الرئيسية */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .page-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-card:hover { transform: translateY(-3px); }
+    .page-card-code {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-bd);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+    .page-card h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 900; }
+    .page-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .page-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* شريط الصفحات السريع */
+    .pages-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .page-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .page-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-dark);
+    }
+
+    /* رأس الصفحة النشطة */
+    .page-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-header h2 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 900; }
+    .page-header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .summary-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .summary-pill {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-bd);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* التبويبات الأفقية الإلزامية */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    /* شريط الفلاتر السريعة */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--accent-bd);
+    }
+
+    /* بطاقات الأسئلة */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .q-title { font-weight: 800; font-size: 1rem; margin: 0 0 10px; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: right;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-tx); }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid var(--ok-bd); }
+    .feedback.bad { background: var(--bad-bg); color: var(--bad-tx); border: 1px solid var(--bad-bd); }
+
+    /* قسم المطابقة والتصنيف */
+    .match-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr minmax(230px, 360px);
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    .match-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .match-select.ok { border-color: var(--ok-bd); background: var(--ok-bg); color: var(--ok-tx); }
+    .match-select.bad { border-color: var(--bad-bd); background: var(--bad-bg); color: var(--bad-tx); }
+
+    .match-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* نافذة تأكيد */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <span class="brand-title">اختبار كفايات من ص 1 إلى 8</span>
+        <span class="student-badge">عمل طالب — الغرض منه استعدادي وتدريبي فقط</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn" onclick="goHome()">الرئيسية</button>
+        <button type="button" class="btn btn-danger" onclick="openResetModal()">إعادة ضبط التقدم</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <span id="overall-progress-label">التقدم الإجمالي: 0%</span>
+      <div class="progress-track">
+        <div id="overall-progress-fill" class="progress-fill"></div>
+      </div>
+      <span id="overall-score-label">الدرجة: 0 / 0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الصفحة الرئيسية -->
+    <section id="home-view">
+      <div class="hero">
+        <h1>اختبار كفايات من ص 1 إلى 8</h1>
+        <p>تدريب تفاعلي شامل للوحدتين التدريبيتين الأولى والثانية مع تصحيح فوري، وخلط حتمي للخيارات، وحفظ تلقائي.</p>
+        <div class="hero-note">تنبيه: هذا التطبيق عمل طالب والغرض منه استعدادي وتدريبي فقط.</div>
+      </div>
+      <div id="home-cards" class="cards-grid"></div>
+    </section>
+
+    <!-- عرض الصفحة النشطة -->
+    <section id="page-view" class="hidden">
+      <div id="pages-strip" class="pages-strip"></div>
+      <div id="page-header" class="page-header"></div>
+
+      <!-- التبويبات الأفقية الثلاثة بالترتيب الصارم -->
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="mcq" onclick="switchTab('mcq')">1. اختيار من متعدد</button>
+        <button type="button" class="tab-btn" data-tab="tf" onclick="switchTab('tf')">2. صح أم خطأ</button>
+        <button type="button" class="tab-btn" data-tab="match" onclick="switchTab('match')">3. مطابقة وتصنيف</button>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <div class="filter-group">
+          <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all')">الكل</button>
+          <button type="button" class="filter-btn" data-filter="unanswered" onclick="setFilter('unanswered')">غير المحلولة</button>
+          <button type="button" class="filter-btn" data-filter="wrong" onclick="setFilter('wrong')">الخاطئة</button>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);font-weight:700;">← / → للتنقل بين الصفحات</div>
+      </div>
+
+      <div id="questions-container"></div>
+    </section>
+  </main>
+
+  <!-- نافذة تأكيد إعادة الضبط -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px;font-weight:900;">تأكيد إعادة ضبط التقدم</h3>
+      <p style="margin:0 0 16px;color:var(--muted);font-size:0.92rem;">
+        سيتم مسح جميع الإجابات والدرجات المحفوظة للصفحات من ص 1 إلى ص 8.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" onclick="closeResetModal()">إلغاء</button>
+        <button type="button" class="btn btn-danger" onclick="confirmReset()">تأكيد المسح</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const STORAGE_KEY = 'arabic_unit1_unit2_p1_p8_quiz_v1';
+    const PAGE_IDS = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'];
+
+    function hashString(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function deterministicShuffle(arr, seedStr) {
+      const copy = arr.slice();
+      let seed = hashString(seedStr) || 1;
+      for (let i = copy.length - 1; i > 0; i--) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    const PAGES = {
+      p1: {
+        code: 'ص 1',
+        theme: 'theme-p1',
+        title: 'ص 1: التوابع (النعت، العطف، التوكيد، البدل)',
+        desc: 'الوحدة التدريبية الأولى — الكفاية النحوية',
+        mcq: [
+          { id: 'p1_q1', q: 'ما التابع الذي يوضّح صفة في متبوعه ويتبعه في الإعراب؟', options: ['النعت (الصفة)', 'المعطوف', 'التوكيد المعنوي'], correct: 0, explain: 'النعت تابع يبيّن صفة في متبوعه ويتبعه في الإعراب.' },
+          { id: 'p1_q2', q: 'أيّ مما يأتي من حروف العطف؟', options: ['ثم', 'إلا', 'منذ'], correct: 0, explain: '«ثم» من حروف العطف وتفيد الترتيب مع التراخي.' },
+          { id: 'p1_q3', q: 'من ألفاظ التوكيد المعنوي:', options: ['نفس وعين وكل وجميع', 'الواو والفاء وأو', 'غير وسوى وعدا'], correct: 0, explain: 'من ألفاظ التوكيد المعنوي: نفس، عين، كل، جميع، كلا، كلتا.' },
+          { id: 'p1_q4', q: 'أيّ أنواع البدل يأتي فيه البدل مساوياً للمبدل منه؟', options: ['بدل مطابق (كل من كل)', 'بدل بعض من كل', 'بدل اشتمال'], correct: 0, explain: 'البدل المطابق هو الذي يطابق المبدل منه تماماً.' },
+          { id: 'p1_q5', q: 'في عبارة «جاء الطالبُ نفسه»، ما نوع التوكيد؟', options: ['توكيد معنوي', 'توكيد لفظي', 'بدل اشتمال'], correct: 0, explain: '«نفسه» من ألفاظ التوكيد المعنوي المتصلة بضمير يعود على المؤكَّد.' },
+          { id: 'p1_q6', q: 'في عبارة «قرأتُ الكتابَ نصفَه»، ما نوع البدل؟', options: ['بدل بعض من كل', 'بدل مطابق', 'نعت سببي'], correct: 0, explain: '«نصفه» جزء حقيقي من الكتاب فهو بدل بعض من كل.' }
+        ],
+        tf: [
+          { q: 'التوابع تتبع ما قبلها في الحكم الإعرابي.', correct: true, explain: 'صحيح؛ التوابع هي النعت والعطف والتوكيد والبدل.' },
+          { q: 'التوكيد اللفظي يكون بتكرار اللفظ أو الجملة.', correct: true, explain: 'صحيح؛ التوكيد اللفظي تكرار الكلمة أو الجملة.' },
+          { q: 'بدل الاشتمال يشترط فيه أن يكون جزءاً مادياً منفصلاً.', correct: false, explain: 'خطأ؛ بدل الاشتمال يكون مما يشتمل عليه المبدل منه معنىً أو صفة.' },
+          { q: '«أو» من حروف العطف.', correct: true, explain: 'صحيح؛ «أو» من حروف العطف.' }
+        ],
+        matching: [
+          { id: 'p1_m1', prompt: '1. تابع يوضّح صفة في متبوعه', expectedKey: 'naat', answer: 'النعت (الصفة)' },
+          { id: 'p1_m2', prompt: '2. اسم أو فعل مسبوق بحرف عطف', expectedKey: 'atf', answer: 'المعطوف' },
+          { id: 'p1_m3', prompt: '3. تكرار الكلمة أو ألفاظ مثل (نفس، عين، كل)', expectedKey: 'tawkid', answer: 'التوكيد' },
+          { id: 'p1_m4', prompt: '4. مطابق، أو بعض من كل، أو اشتمال', expectedKey: 'badal', answer: 'البدل' }
+        ],
+        matchOptions: [
+          { key: 'naat', label: 'النعت (الصفة)' },
+          { key: 'atf', label: 'المعطوف' },
+          { key: 'tawkid', label: 'التوكيد' },
+          { key: 'badal', label: 'البدل' }
+        ]
+      },
+      p2: {
+        code: 'ص 2',
+        theme: 'theme-p2',
+        title: 'ص 2: الأساليب النحوية (المنادى)',
+        desc: 'أنواع المنادى وحالاته وتصنيف الأمثلة',
+        mcq: [
+          { id: 'p2_q1', q: 'ما أنواع المنادى المبني على ما يُرفع به؟', options: ['العلم المفرد، المعرف بـ(أل)، النكرة المقصودة', 'المضاف، الشبيه بالمضاف، النكرة غير المقصودة', 'المضاف فقط'], correct: 0, explain: 'المنادى المبني: العلم المفرد، المعرف بـ(أل)، والنكرة المقصودة.' },
+          { id: 'p2_q2', q: 'ما أنواع المنادى المنصوب؟', options: ['المضاف، الشبيه بالمضاف، النكرة غير المقصودة', 'العلم المفرد والنكرة المقصودة', 'المعرف بـ(أل) فقط'], correct: 0, explain: 'المنادى المنصوب: المضاف، الشبيه بالمضاف، والنكرة غير المقصودة.' },
+          { id: 'p2_q3', q: 'في قوله تعالى: «يا بني إسرائيل»، ما نوع المنادى؟', options: ['مضاف', 'علم مفرد', 'نكرة غير مقصودة'], correct: 0, explain: '«بني» منادى مضاف إلى «إسرائيل».' },
+          { id: 'p2_q4', q: 'في «يا سامعاً المنادي أجب»، ما نوع المنادى؟', options: ['شبيه بالمضاف', 'علم مفرد', 'معرف بأل'], correct: 0, explain: '«سامعاً» شبيه بالمضاف لأنه اتصل بمعموله منصوباً.' },
+          { id: 'p2_q5', q: 'في «يا مستعجلاً تمهل»، ما نوع المنادى؟', options: ['نكرة غير مقصودة', 'مضاف', 'معرف بأل'], correct: 0, explain: '«مستعجلاً» نكرة غير مقصودة وحكمها النصب.' },
+          { id: 'p2_q6', q: 'في «يا مسلمون اتحدوا»، ما نوع المنادى؟', options: ['نكرة مقصودة', 'مضاف', 'شبيه بالمضاف'], correct: 0, explain: '«مسلمون» نكرة مقصودة مبنية على الواو.' },
+          { id: 'p2_q7', q: 'في «يا عمر»، ما نوع المنادى؟', options: ['علم مفرد', 'مضاف', 'نكرة غير مقصودة'], correct: 0, explain: '«عمر» علم مفرد مبني على الضم.' },
+          { id: 'p2_q8', q: 'في «يا أيها المزمل»، ما نوع المنادى؟', options: ['معرف بأل (عبر أيها)', 'مضاف', 'نكرة غير مقصودة'], correct: 0, explain: 'يُتوصل إلى نداء المعرف بأل بـ(أيها/أيتها).' }
+        ],
+        tf: [
+          { q: 'حروف النداء تشمل: أ، أي، يا، أيا، هيا.', correct: true, explain: 'صحيح؛ هذه حروف النداء المقررة.' },
+          { q: 'العلم المفرد يُبنى على ما يُرفع به.', correct: true, explain: 'صحيح؛ العلم المفرد مبني.' },
+          { q: 'المنادى المضاف مبني على الضم دائماً.', correct: false, explain: 'خطأ؛ المنادى المضاف منصوب.' },
+          { q: '«آدم» في قوله تعالى علم مفرد يستحق علامة الرفع.', correct: true, explain: 'صحيح.' },
+          { q: '«عبد» في «يا عبد الله» منادى شبيه بالمضاف.', correct: false, explain: 'خطأ؛ «عبد» منادى مضاف.' }
+        ],
+        matching: [
+          { id: 'p2_m1', prompt: '1. آدم (يستحق علامة الرفع)', expectedKey: 'raf_alam', answer: 'رفع — علم مفرد' },
+          { id: 'p2_m2', prompt: '2. النفس (يستحق علامة الرفع)', expectedKey: 'raf_al', answer: 'رفع — معرف بأل' },
+          { id: 'p2_m3', prompt: '3. المزمل (يستحق علامة الرفع)', expectedKey: 'raf_al', answer: 'رفع — معرف بأل' },
+          { id: 'p2_m4', prompt: '4. مسلمون (يستحق علامة الرفع)', expectedKey: 'raf_nakira_maqs', answer: 'رفع — نكرة مقصودة' },
+          { id: 'p2_m5', prompt: '5. عمر (يستحق علامة الرفع)', expectedKey: 'raf_alam', answer: 'رفع — علم مفرد' },
+          { id: 'p2_m6', prompt: '6. طالب (يستحق علامة الرفع)', expectedKey: 'raf_nakira_maqs', answer: 'رفع — نكرة مقصودة' },
+          { id: 'p2_m7', prompt: '7. بني (يستحق علامة النصب)', expectedKey: 'nasb_mudaf', answer: 'نصب — مضاف' },
+          { id: 'p2_m8', prompt: '8. مستعجلاً (يستحق علامة النصب)', expectedKey: 'nasb_nakira_gh', answer: 'نصب — نكرة غير مقصودة' },
+          { id: 'p2_m9', prompt: '9. سامعاً (يستحق علامة النصب)', expectedKey: 'nasb_shabih', answer: 'نصب — شبيه بالمضاف' },
+          { id: 'p2_m10', prompt: '10. عبد (يستحق علامة النصب)', expectedKey: 'nasb_mudaf', answer: 'نصب — مضاف' },
+          { id: 'p2_m11', prompt: '11. ظالماً (يستحق علامة النصب)', expectedKey: 'nasb_shabih', answer: 'نصب — شبيه بالمضاف' }
+        ],
+        matchOptions: [
+          { key: 'raf_alam', label: 'رفع — علم مفرد' },
+          { key: 'raf_al', label: 'رفع — معرف بأل' },
+          { key: 'raf_nakira_maqs', label: 'رفع — نكرة مقصودة' },
+          { key: 'nasb_mudaf', label: 'نصب — مضاف' },
+          { key: 'nasb_shabih', label: 'نصب — شبيه بالمضاف' },
+          { key: 'nasb_nakira_gh', label: 'نصب — نكرة غير مقصودة' }
+        ]
+      },
+      p3: {
+        code: 'ص 3',
+        theme: 'theme-p3',
+        title: 'ص 3: الأساليب النحوية (الاستثناء)',
+        desc: 'أركان الاستثناء وحالاته وفصل «سوى» عن «غير» تماماً',
+        mcq: [
+          { id: 'p3_q1', q: 'ما أركان أسلوب الاستثناء؟', options: ['مستثنى منه + أداة استثناء + مستثنى', 'مبتدأ + أداة + خبر', 'فعل + فاعل + مفعول'], correct: 0, explain: 'أركان الاستثناء ثلاثة: المستثنى منه، أداة الاستثناء، المستثنى.' },
+          { id: 'p3_q2', q: 'ما حكم المستثنى بإلا إذا كان الكلام تاماً مثبتاً؟', options: ['واجب النصب', 'يجوز فيه النصب والإبدال فقط', 'يُعرب حسب موقعه'], correct: 0, explain: 'في التام المثبت يجب نصب المستثنى بإلا.' },
+          { id: 'p3_q3', q: 'ما حكم المستثنى بإلا إذا كان الكلام تاماً منفياً؟', options: ['يجوز فيه النصب أو الإبدال من المستثنى منه', 'واجب النصب دائماً', 'واجب الجر'], correct: 0, explain: 'في التام المنفي يجوز النصب على الاستثناء أو الإبدال.' },
+          { id: 'p3_q4', q: 'ما حكم «سوى» في الاستثناء؟', options: ['اسم يُعامل معاملة ما بعد (إلا) ولا يتأثر آخره، وما بعده مضاف إليه مجرور', 'حرف جر فقط', 'فعل ماضٍ'], correct: 0, explain: '«سوى» اسم لا يتأثر آخره، وما بعدها مضاف إليه مجرور.' },
+          { id: 'p3_q5', q: 'ما حكم «غير» في الاستثناء؟', options: ['اسم يُعامل معاملة ما بعد (إلا) ويتأثر آخره، وما بعده مضاف إليه مجرور', 'حرف استثناء مبني', 'فعل ناسخ'], correct: 0, explain: '«غير» اسم يتأثر آخره، وما بعدها مضاف إليه مجرور.' },
+          { id: 'p3_q6', q: 'ما حكم ما بعد «عدا، خلا، حاشا»؟', options: ['اسم مجرور أو مفعول به منصوب', 'مضاف إليه مجرور فقط', 'خبر مرفوع'], correct: 0, explain: 'يجوز جر ما بعدها على أنه اسم مجرور أو نصبه على أنه مفعول به.' },
+          { id: 'p3_q7', q: 'ما حكم ما بعد «ما عدا، ما خلا»؟', options: ['مفعول به منصوب', 'مضاف إليه مجرور', 'مبتدأ مرفوع'], correct: 0, explain: '«ما عدا، ما خلا» أفعال وما بعدها مفعول به منصوب.' }
+        ],
+        tf: [
+          { q: '«سوى» لا يتأثر آخرها، وتُعامل معاملة ما بعد (إلا).', correct: true, explain: 'صحيح؛ حكم «سوى» مستقل عن «غير».' },
+          { q: '«غير» يتأثر آخرها، وتُعامل معاملة ما بعد (إلا).', correct: true, explain: 'صحيح؛ «غير» يظهر عليها الإعراب بخلاف «سوى».' },
+          { q: 'في الاستثناء الناقص المنفي (المفرغ) يُعرب المستثنى حسب موقعه في الجملة.', correct: true, explain: 'صحيح.' },
+          { q: 'ما بعد «ما خلا» يُعرب مضافاً إليه مجروراً دائماً.', correct: false, explain: 'خطأ؛ ما بعد «ما عدا» و«ما خلا» مفعول به منصوب.' }
+        ],
+        matching: [
+          { id: 'p3_m1', prompt: '1. سوى', expectedKey: 'sawa', answer: 'اسم لا يتأثر آخره، وما بعده مضاف إليه مجرور' },
+          { id: 'p3_m2', prompt: '2. غير', expectedKey: 'ghayr', answer: 'اسم يتأثر آخره، وما بعده مضاف إليه مجرور' },
+          { id: 'p3_m3', prompt: '3. عدا، خلا، حاشا', expectedKey: 'ada', answer: 'حرف أو فعل، وما بعدها اسم مجرور أو مفعول به منصوب' },
+          { id: 'p3_m4', prompt: '4. ما عدا، ما خلا', expectedKey: 'ma_ada', answer: 'فعل، وما بعدها مفعول به منصوب' }
+        ],
+        matchOptions: [
+          { key: 'sawa', label: 'اسم لا يتأثر آخره، وما بعده مضاف إليه مجرور' },
+          { key: 'ghayr', label: 'اسم يتأثر آخره، وما بعده مضاف إليه مجرور' },
+          { key: 'ada', label: 'حرف أو فعل، وما بعدها اسم مجرور أو مفعول به منصوب' },
+          { key: 'ma_ada', label: 'فعل، وما بعدها مفعول به منصوب' }
+        ]
+      },
+      p4: {
+        code: 'ص 4',
+        theme: 'theme-p4',
+        title: 'ص 4: الأساليب النحوية (التعجب والعدد)',
+        desc: 'صيغة «ما أفعل» وأحكام العدد وتمييزه وكتابة «مئة»',
+        mcq: [
+          { id: 'p4_q1', q: 'ما مكونات أسلوب التعجب في صيغته الغالبة؟', options: ['ما التعجبية + فعل على وزن (أفعل) + متعجب منه منصوب + علامة تعجب', 'فعل أمر + فاعل + جار ومجرور', 'مبتدأ + خبر + حال'], correct: 0, explain: 'مثال ذلك: ما أجملَ الهدوءَ!' },
+          { id: 'p4_q2', q: 'ما تمييز الأعداد من 3 إلى 10؟', options: ['جمع مجرور', 'مفرد منصوب', 'مفرد مجرور'], correct: 0, explain: 'مثال: ثلاثةُ رجالٍ، وثلاثُ نساءٍ.' },
+          { id: 'p4_q3', q: 'ما تمييز الأعداد من 11 إلى 99؟', options: ['مفرد منصوب', 'جمع مجرور', 'مثنى مجرور'], correct: 0, explain: 'مثال: أحدَ عشرَ كوكباً.' },
+          { id: 'p4_q4', q: 'ما تمييز المئة والألف؟', options: ['مفرد مجرور', 'جمع منصوب', 'مفرد منصوب'], correct: 0, explain: 'مثال: ألفُ سنةٍ.' },
+          { id: 'p4_q5', q: 'العددان (1 و 2) في سلسلة الأعداد:', options: ['يوافقان المعدود', 'يخالفان المعدود', 'يُحذفان دائماً'], correct: 0, explain: 'رجل واحد، وامرأة واحدة، رجلان اثنان، وامرأتان اثنتان.' },
+          { id: 'p4_q6', q: 'الأعداد من (3 إلى 9) المفردة:', options: ['تخالف المعدود', 'توافق المعدود دائماً', 'تُبنى على الفتح'], correct: 0, explain: 'ثلاثة رجال، وثلاث نساء.' },
+          { id: 'p4_q7', q: 'الصواب في رسم «مئة» وفق المقرر:', options: ['تُكتب بدون ألف، وتُفصل عن الأعداد 3–9 مثل: ثلاث مئة', 'تُكتب مائة بالألف دائماً', 'تُوصل بالعدد دون فصل'], correct: 0, explain: 'تُكتب (مئة) بلا ألف ويُفصل بينها وبين الأعداد 3–9.' },
+          { id: 'p4_q8', q: 'في جملة «ما أصدقَ حديثَه!» ما ضبط «أصدق»؟', options: ['مفتوحة (منصوبة على أنها فعل ماضٍ)', 'مكسورة', 'ساكنة'], correct: 0, explain: 'فعل التعجب على وزن أفعل مبني على الفتح.' }
+        ],
+        tf: [
+          { q: 'تمييز الأعداد (3–10) جمع مجرور.', correct: true, explain: 'صحيح.' },
+          { q: 'تمييز الأعداد (11–99) مفرد منصوب.', correct: true, explain: 'صحيح.' },
+          { q: 'تمييز المئة والألف مفرد منصوب.', correct: false, explain: 'خطأ؛ تمييز المئة والألف مفرد مجرور.' },
+          { q: 'العدد (1) يوافق المعدود تذكيراً وتأنيثاً.', correct: true, explain: 'صحيح.' },
+          { q: 'يُفصل بين (ثلاث) و(مئة) في «ثلاث مئة».', correct: true, explain: 'صحيح.' }
+        ],
+        matching: [
+          { id: 'p4_m1', prompt: '1. تمييز 3 – 10', expectedKey: 't_3_10', answer: 'جمع مجرور' },
+          { id: 'p4_m2', prompt: '2. تمييز 11 – 99', expectedKey: 't_11_99', answer: 'مفرد منصوب' },
+          { id: 'p4_m3', prompt: '3. تمييز المئة والألف', expectedKey: 't_100_1000', answer: 'مفرد مجرور' },
+          { id: 'p4_m4', prompt: '4. العددان 1 و 2', expectedKey: 'num_1_2', answer: 'يوافقان المعدود' },
+          { id: 'p4_m5', prompt: '5. الأعداد 3 – 9 المفردة', expectedKey: 'num_3_9', answer: 'تخالف المعدود' },
+          { id: 'p4_m6', prompt: '6. كتابة «مئة» مع «ثلاث»', expectedKey: 'mi_ah', answer: 'ثلاث مئة (فصل بلا ألف)' }
+        ],
+        matchOptions: [
+          { key: 't_3_10', label: 'جمع مجرور' },
+          { key: 't_11_99', label: 'مفرد منصوب' },
+          { key: 't_100_1000', label: 'مفرد مجرور' },
+          { key: 'num_1_2', label: 'يوافقان المعدود' },
+          { key: 'num_3_9', label: 'تخالف المعدود' },
+          { key: 'mi_ah', label: 'ثلاث مئة (فصل بلا ألف)' }
+        ]
+      },
+      p5: {
+        code: 'ص 5',
+        theme: 'theme-p5',
+        title: 'ص 5: نشاطات الغلق والتلخيص',
+        desc: 'مراجعة شاملة للتوابع والأساليب النحوية في الوحدة الأولى',
+        mcq: [
+          { id: 'p5_q1', q: 'في التلخيص، ما أنواع البدل الثلاثة؟', options: ['مطابق، بعض من كل، اشتمال', 'مضاف، شبيه، نكرة', 'تام، منفي، مفرغ'], correct: 0, explain: 'أنواع البدل: مطابق (كل من كل)، جزء من كل، اشتمال.' },
+          { id: 'p5_q2', q: 'من ألفاظ التوكيد المعنوي في التلخيص:', options: ['نفس، عين، كل، جميع، كلا، كلتا', 'إلا، سوى، غير', 'من، إلى، عن'], correct: 0, explain: 'هذه هي ألفاظ التوكيد المعنوي المقررة.' },
+          { id: 'p5_q3', q: 'ما أنواع الاستثناء في التلخيص؟', options: ['تام مثبت، تام منفي، ناقص منفي (مفرغ)', 'مفرد، مثنى، جمع', 'مضاف، علم، نكرة'], correct: 0, explain: 'الاستثناء ثلاثة أنواع.' },
+          { id: 'p5_q4', q: 'ما حكم العشرة المركبة مع المعدود؟', options: ['توافق المعدود', 'تخالف المعدود دائماً', 'تُحذف'], correct: 0, explain: 'العشرة المركبة توافق المعدود، بينما المفردة تخالف.' },
+          { id: 'p5_q5', q: 'ما أسلوب التعجب في التلخيص؟', options: ['ما + أفعل منصوبة + متعجب منه منصوب', 'يا + منادى', 'إلا + مستثنى'], correct: 0, explain: 'تركيب التعجب القياسي المشهور.' }
+        ],
+        tf: [
+          { q: 'المعطوف اسم أو فعل مسبوق بحرف عطف يتبع ما قبله في الإعراب.', correct: true, explain: 'صحيح.' },
+          { q: 'المنادى المبني على ما يُرفع به ثلاثة أنواع.', correct: true, explain: 'صحيح.' },
+          { q: 'العشرة المفردة توافق المعدود في جميع الأحوال.', correct: false, explain: 'خطأ؛ العشرة المفردة تخالف المعدود.' }
+        ],
+        matching: [
+          { id: 'p5_m1', prompt: '1. التوابع', expectedKey: 'tawabi', answer: 'الصفة، المعطوف، التوكيد، البدل' },
+          { id: 'p5_m2', prompt: '2. النداء', expectedKey: 'nida', answer: 'مبني (3 أنواع) ومنصوب (3 أنواع)' },
+          { id: 'p5_m3', prompt: '3. الاستثناء', expectedKey: 'istithna', answer: 'تام مثبت، تام منفي، ناقص منفي' },
+          { id: 'p5_m4', prompt: '4. التعجب', expectedKey: 'taajjub', answer: 'ما + أفعل + متعجب منه منصوب' },
+          { id: 'p5_m5', prompt: '5. العدد', expectedKey: 'adad', answer: 'موافقة/مخالفة + تمييز بحسب الفئة' }
+        ],
+        matchOptions: [
+          { key: 'tawabi', label: 'الصفة، المعطوف، التوكيد، البدل' },
+          { key: 'nida', label: 'مبني (3 أنواع) ومنصوب (3 أنواع)' },
+          { key: 'istithna', label: 'تام مثبت، تام منفي، ناقص منفي' },
+          { key: 'taajjub', label: 'ما + أفعل + متعجب منه منصوب' },
+          { key: 'adad', label: 'موافقة/مخالفة + تمييز بحسب الفئة' }
+        ]
+      },
+      p6: {
+        code: 'ص 6',
+        theme: 'theme-p6',
+        title: 'ص 6: الوحدة الثانية — الحذف والوصل',
+        desc: 'مواضع حذف الألف و(ال) والياء، ووصل (كي، لا، من، ما)',
+        mcq: [
+          { id: 'p6_q1', q: 'متى تُحذف ألف (ابن)؟', options: ['إذا وقعت بين علمين أو بعد ياء النداء', 'في أول الكلام دائماً', 'إذا سبقت بمبتدأ'], correct: 0, explain: 'مثل: عمر بن الخطاب، ويا بن الأكرمين.' },
+          { id: 'p6_q2', q: 'في «للقمر جماله» ما الذي حُذف؟', options: ['همزة الوصل من (ال) بعد اللام', 'لام الاسم', 'الألف المتطرفة'], correct: 0, explain: 'تُحذف همزة (ال) إذا سبقت باللام.' },
+          { id: 'p6_q3', q: 'في «هذا قاضٍ عادل» ما الذي حُذف؟', options: ['الياء من آخر الاسم المنقوص النكرة في الرفع والجر', 'الألف من أوله', 'التاء المربوطة'], correct: 0, explain: 'تُحذف ياء المنقوص النكرة في حالتي الرفع والجر.' },
+          { id: 'p6_q4', q: 'وصل «كي» بـ«لا» النافية يُكتب:', options: ['كيلا', 'كي لا', 'كيلّا'], correct: 0, explain: 'مثال: ذاكر كيلا ترسب.' },
+          { id: 'p6_q5', q: 'وصل «لا» النافية بـ«أن» المصدرية يُكتب:', options: ['ألا', 'أن لا', 'ألاء'], correct: 0, explain: 'مثال: من الأولى ألا تؤخر عملك.' },
+          { id: 'p6_q6', q: 'وصل «ما» الكافة بـ«إن» وأخواتها يُكتب:', options: ['إنما، ربما، طالما، قلما', 'إن ما، رب ما', 'إنّما فقط'], correct: 0, explain: 'تُوصل «ما» الكافة بما قبلها.' }
+        ],
+        tf: [
+          { q: 'تُحذف الألف من: الله، الرحمن، طه، لكن، إله، ذلك، هذا، هذه.', correct: true, explain: 'صحيح.' },
+          { q: 'في «للبن» حُذفت (ال) لأنها سُبقت باللام وبعدها لام.', correct: true, explain: 'صحيح.' },
+          { q: 'في «لا تنسَ» حُذفت الياء لأنه فعل مضارع مجزوم.', correct: true, explain: 'صحيح.' },
+          { q: '«حيثما، ريثما، أينما، كلما» من أمثلة وصل ما المصدرية.', correct: true, explain: 'صحيح.' }
+        ],
+        matching: [
+          { id: 'p6_m1', prompt: '1. حذف ألف (ابن) بين علمين', expectedKey: 'ibn', answer: 'عمر بن الخطاب / يا بن الأكرمين' },
+          { id: 'p6_m2', prompt: '2. حذف (ال) بعد اللام', expectedKey: 'al', answer: 'للقمر / للبن' },
+          { id: 'p6_m3', prompt: '3. حذف الياء من المنقوص النكرة', expectedKey: 'ya_manqus', answer: 'قاضٍ / رامٍ' },
+          { id: 'p6_m4', prompt: '4. حذف الياء من المضارع المجزوم', expectedKey: 'ya_jazm', answer: 'لا تنسَ / لا ترمِ' },
+          { id: 'p6_m5', prompt: '5. وصل (كي) و(لا)', expectedKey: 'wasl_kay', answer: 'كيلا / كيما' },
+          { id: 'p6_m6', prompt: '6. وصل (ما) الكافة', expectedKey: 'wasl_ma', answer: 'إنما / ربما / طالما' }
+        ],
+        matchOptions: [
+          { key: 'ibn', label: 'عمر بن الخطاب / يا بن الأكرمين' },
+          { key: 'al', label: 'للقمر / للبن' },
+          { key: 'ya_manqus', label: 'قاضٍ / رامٍ' },
+          { key: 'ya_jazm', label: 'لا تنسَ / لا ترمِ' },
+          { key: 'wasl_kay', label: 'كيلا / كيما' },
+          { key: 'wasl_ma', label: 'إنما / ربما / طالما' }
+        ]
+      },
+      p7: {
+        code: 'ص 7',
+        theme: 'theme-p7',
+        title: 'ص 7: الوحدة الثانية — الألف المتطرفة',
+        desc: 'العوامل الأربعة لرسم الألف المتطرفة (ا / ى) وحالاتها',
+        mcq: [
+          { id: 'p7_q1', q: 'ما العوامل المؤثرة في رسم الألف المتطرفة؟', options: ['عدد الحروف، أصل الألف، نوع الاسم (معرب/مبني)، لغة الاسم', 'الحركات الإعرابية فقط', 'التنوين فقط'], correct: 0, explain: 'هذه العوامل الأربعة المحددة في المنظم التمهيدي.' },
+          { id: 'p7_q2', q: 'لماذا كُتبت الألف (ى) في «رمى، فتى، هدى»؟', options: ['كلمة ثلاثية أصل ألفها ياء', 'اسم أعجمي', 'حرف جر'], correct: 0, explain: 'تُكتب على صورة الياء إذا كان أصلها ياء في الثلاثي.' },
+          { id: 'p7_q3', q: 'لماذا كُتبت الألف قائمة (ا) في «دعا، سما، عصا»؟', options: ['كلمة ثلاثية أصل ألفها واو', 'زائدة عن ثلاثة أحرف', 'حرف مستثنى'], correct: 0, explain: 'تُكتب قائمة إذا كان أصلها واواً في الثلاثي.' },
+          { id: 'p7_q4', q: 'لماذا كُتبت الألف قائمة (ا) في «دنيا، استحيا، مرايا»؟', options: ['سبقت الألف بياء', 'اسم أعجمي', 'فعل أمر'], correct: 0, explain: 'إذا سُبقت الألف بياء تُرسم قائمة (ا).' },
+          { id: 'p7_q5', q: 'من الحروف المستثناة التي تُكتب ألفها (ى):', options: ['إلى، على، بلى، حتى', 'لا، ما، ألا، إلا', 'يا، هيا'], correct: 0, explain: 'هذه الحروف الأربعة مستثناة من قاعدة الحروف.' }
+        ],
+        tf: [
+          { q: '«موسى، عيسى، كسرى، بخارى» أسماء أعجمية مستثناة تُكتب (ى).', correct: true, explain: 'صحيح.' },
+          { q: '«فرنسا، موسيقا، أوروبا» من الأسماء الأعجمية التي تُرسم ألفها قائمة.', correct: true, explain: 'صحيح.' },
+          { q: '«متى، أنى، الألى، لدى» من الأسماء المبنية المستثناة.', correct: true, explain: 'صحيح.' },
+          { q: '«إلى» تُكتب ألفها قائمة لأنها حرف.', correct: false, explain: 'خطأ؛ «إلى» من الحروف المستثناة وتُكتب (ى).' }
+        ],
+        matching: [
+          { id: 'p7_m1', prompt: '1. رمى، فتى، هدى', expectedKey: 'maqsura_3', answer: 'تُكتب (ى): ثلاثي أصل ألفه ياء' },
+          { id: 'p7_m2', prompt: '2. أعطى، مصطفى، استوى', expectedKey: 'maqsura_over3', answer: 'تُكتب (ى): زائدة عن ثلاثة أحرف' },
+          { id: 'p7_m3', prompt: '3. موسى، عيسى، كسرى', expectedKey: 'maqsura_ajami', answer: 'تُكتب (ى): أسماء أعجمية مستثناة' },
+          { id: 'p7_m4', prompt: '4. إلى، على، بلى، حتى', expectedKey: 'maqsura_exc', answer: 'تُكتب (ى): حروف مستثناة' },
+          { id: 'p7_m5', prompt: '5. دعا، سما، عصا', expectedKey: 'qaema_3', answer: 'تُكتب (ا): ثلاثي أصل ألفه واو' },
+          { id: 'p7_m6', prompt: '6. دنيا، استحيا، مرايا', expectedKey: 'qaema_ya', answer: 'تُكتب (ا): سبقت الألف بياء' },
+          { id: 'p7_m7', prompt: '7. فرنسا، إيطاليا، أوروبا', expectedKey: 'qaema_ajami', answer: 'تُكتب (ا): أسماء أعجمية' }
+        ],
+        matchOptions: [
+          { key: 'maqsura_3', label: 'تُكتب (ى): ثلاثي أصل ألفه ياء' },
+          { key: 'maqsura_over3', label: 'تُكتب (ى): زائدة عن ثلاثة أحرف' },
+          { key: 'maqsura_ajami', label: 'تُكتب (ى): أسماء أعجمية مستثناة' },
+          { key: 'maqsura_exc', label: 'تُكتب (ى): حروف مستثناة' },
+          { key: 'qaema_3', label: 'تُكتب (ا): ثلاثي أصل ألفه واو' },
+          { key: 'qaema_ya', label: 'تُكتب (ا): سبقت الألف بياء' },
+          { key: 'qaema_ajami', label: 'تُكتب (ا): أسماء أعجمية' }
+        ]
+      },
+      p8: {
+        code: 'ص 8',
+        theme: 'theme-p8',
+        title: 'ص 8: الكفاية الإملائية — اختبار بنائي',
+        desc: 'الاستخراج وعلل الرسم وحذف الضمائر وإعادة الكتابة',
+        mcq: [
+          { id: 'p8_q1', q: 'لماذا كُتبت الألف المتطرفة في «ذكرى، تدلى، أدنى» على صورة (ى)؟', options: ['لأنها زائدة عن ثلاثة أحرف', 'لأنها حرف مستثنى', 'لأن ما قبلها واو'], correct: 0, explain: 'زائدة عن ثلاثة أحرف فتُكتب (ى).' },
+          { id: 'p8_q2', q: 'ما سبب كتابة الألف المتطرفة في «حتى» على صورة (ى)؟', options: ['حرف مستثنى من القاعدة', 'اسم أعجمي', 'قبلها ياء'], correct: 0, explain: '«حتى» حرف مستثنى من القاعدة.' },
+          { id: 'p8_q3', q: 'ما سبب كتابة الألف المتطرفة في «موسى» على صورة (ى)؟', options: ['اسم أعجمي مستثنى من القاعدة', 'فعل ثلاثي واوي', 'قبلها واو'], correct: 0, explain: '«موسى» اسم أعجمي مستثنى من القاعدة.' },
+          { id: 'p8_q4', q: 'ما سبب كتابة الألف قائمة (ا) في «دنا» و«دعا»؟', options: ['أصلها واو / قبل الألف واو', 'زائدة عن ثلاثة أحرف', 'حرف مستثنى'], correct: 0, explain: 'أصل الألف واو في «دنا» و«دعا».' },
+          { id: 'p8_q5', q: 'ما سبب كتابة الألف قائمة (ا) في «زكريا»؟', options: ['سبقت الألف بياء', 'حرف مستثنى', 'فعل ثلاثي'], correct: 0, explain: '«زكريا» مسبوقة بياء.' },
+          { id: 'p8_q6', q: 'بعد حذف الضمير من «دنوت» تُكتب:', options: ['دنا', 'دنى', 'دناء'], correct: 0, explain: 'الصواب: دنا.' },
+          { id: 'p8_q7', q: 'بعد حذف الضمير من «مصلاكم» و«موسيقاهم»:', options: ['مصلى — موسيقا', 'مصلا — موسيقى', 'مصلى — موسيقى'], correct: 0, explain: 'مصلاكم ← مصلى، وموسيقاهم ← موسيقا.' },
+          { id: 'p8_q8', q: 'بعد حذف الضمير من «عليهن» و«سقاك»:', options: ['على — سقى', 'علا — سقا', 'على — سقا'], correct: 0, explain: 'عليهن ← على، وسقاك ← سقى.' }
+        ],
+        tf: [
+          { q: 'في «الذكرى» الألف المتطرفة (ى) لأنها زائدة عن ثلاثة أحرف.', correct: true, explain: 'صحيح.' },
+          { q: 'في «زكريا» كُتبت الألف قائمة لأنها اسم أعجمي مستثنى.', correct: false, explain: 'خطأ؛ لأنها مسبوقة بياء.' },
+          { q: 'بعد حذف الضمير من «مصلاكم» تُكتب «مصلى». ', correct: true, explain: 'صحيح.' },
+          { q: 'بعد حذف الضمير من «موسيقاهم» تُكتب «موسيقا».', correct: true, explain: 'صحيح.' },
+          { q: 'بعد حذف الضمير من «سقاك» تُكتب «سقى».', correct: true, explain: 'صحيح.' }
+        ],
+        matching: [
+          { id: 'p8_m1', prompt: '1. ذكرى (الذكرى)', expectedKey: 'over3', answer: 'زائد عن ثلاثة أحرف (ى)' },
+          { id: 'p8_m2', prompt: '2. حتى', expectedKey: 'harf_exc', answer: 'حرف مستثنى من القاعدة (ى)' },
+          { id: 'p8_m3', prompt: '3. تدلى', expectedKey: 'over3', answer: 'زائد عن ثلاثة أحرف (ى)' },
+          { id: 'p8_m4', prompt: '4. أدنى', expectedKey: 'over3', answer: 'زائد عن ثلاثة أحرف (ى)' },
+          { id: 'p8_m5', prompt: '5. موسى', expectedKey: 'ajami_exc', answer: 'اسم أعجمي مستثنى من القاعدة (ى)' },
+          { id: 'p8_m6', prompt: '6. دنا / دعا', expectedKey: 'waw', answer: 'قبل الألف واو / أصلها واو (ا)' },
+          { id: 'p8_m7', prompt: '7. زكريا', expectedKey: 'ya', answer: 'قبل الألف ياء / مسبوقة بياء (ا)' },
+          { id: 'p8_m8', prompt: '8. دنوت ← ؟', expectedKey: 'dana', answer: 'دنا' },
+          { id: 'p8_m9', prompt: '9. مصلاكم ← ؟', expectedKey: 'musalla', answer: 'مصلى' },
+          { id: 'p8_m10', prompt: '10. موسيقاهم ← ؟', expectedKey: 'musiqa', answer: 'موسيقا' },
+          { id: 'p8_m11', prompt: '11. عليهن ← ؟', expectedKey: 'ala', answer: 'على' },
+          { id: 'p8_m12', prompt: '12. سقاك ← ؟', expectedKey: 'saqa', answer: 'سقى' }
+        ],
+        matchOptions: [
+          { key: 'over3', label: 'زائد عن ثلاثة أحرف (ى)' },
+          { key: 'harf_exc', label: 'حرف مستثنى من القاعدة (ى)' },
+          { key: 'ajami_exc', label: 'اسم أعجمي مستثنى من القاعدة (ى)' },
+          { key: 'waw', label: 'قبل الألف واو / أصلها واو (ا)' },
+          { key: 'ya', label: 'قبل الألف ياء / مسبوقة بياء (ا)' },
+          { key: 'dana', label: 'دنا' },
+          { key: 'musalla', label: 'مصلى' },
+          { key: 'musiqa', label: 'موسيقا' },
+          { key: 'ala', label: 'على' },
+          { key: 'saqa', label: 'سقى' }
+        ]
+      }
+    };
+
+    function emptyPageState() {
+      return { mcq: {}, tf: {}, match: {}, matchChecked: false, matchScore: 0 };
+    }
+
+    function defaultState() {
+      const pages = {};
+      const tabs = {};
+      PAGE_IDS.forEach((id) => {
+        pages[id] = emptyPageState();
+        tabs[id] = 'mcq';
+      });
+      return { view: 'home', activePage: 'p1', filter: 'all', tabs, pages };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        base.view = parsed.view === 'page' ? 'page' : 'home';
+        base.activePage = PAGE_IDS.includes(parsed.activePage) ? parsed.activePage : 'p1';
+        base.filter = ['all', 'unanswered', 'wrong'].includes(parsed.filter) ? parsed.filter : 'all';
+        PAGE_IDS.forEach((id) => {
+          if (parsed.tabs && ['mcq', 'tf', 'match'].includes(parsed.tabs[id])) base.tabs[id] = parsed.tabs[id];
+          if (parsed.pages && parsed.pages[id]) {
+            base.pages[id] = Object.assign(emptyPageState(), parsed.pages[id]);
+          }
+        });
+        return base;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getPageStats(pid) {
+      const p = PAGES[pid];
+      const ps = state.pages[pid];
+      let total = p.mcq.length + p.tf.length + p.matching.length;
+      let answered = 0;
+      let correct = 0;
+
+      p.mcq.forEach((q, idx) => {
+        if (typeof ps.mcq[idx] === 'number') {
+          answered++;
+          if (ps.mcq[idx] === q.correct) correct++;
+        }
+      });
+
+      p.tf.forEach((q, idx) => {
+        if (typeof ps.tf[idx] === 'boolean') {
+          answered++;
+          if (ps.tf[idx] === q.correct) correct++;
+        }
+      });
+
+      p.matching.forEach((m) => {
+        if (ps.match[m.id]) answered++;
+      });
+
+      if (ps.matchChecked) {
+        correct += ps.matchScore || 0;
+      }
+
+      return { total, answered, correct, pct: total ? Math.round((answered / total) * 100) : 0 };
+    }
+
+    function updateGlobalBar() {
+      let total = 0, answered = 0, correct = 0;
+      PAGE_IDS.forEach((id) => {
+        const s = getPageStats(id);
+        total += s.total;
+        answered += s.answered;
+        correct += s.correct;
+      });
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('overall-progress-label').textContent = 'التقدم الإجمالي: ' + pct + '%';
+      document.getElementById('overall-progress-fill').style.width = pct + '%';
+      document.getElementById('overall-score-label').textContent = 'الدرجة: ' + correct + ' / ' + total;
+    }
+
+    function applyTheme(pid) {
+      document.body.className = PAGES[pid] ? PAGES[pid].theme : '';
+    }
+
+    function renderHome() {
+      document.body.className = '';
+      document.getElementById('home-view').classList.remove('hidden');
+      document.getElementById('page-view').classList.add('hidden');
+      const grid = document.getElementById('home-cards');
+      grid.innerHTML = '';
+
+      PAGE_IDS.forEach((id) => {
+        const p = PAGES[id];
+        const s = getPageStats(id);
+        const card = document.createElement('div');
+        card.className = 'page-card ' + p.theme;
+        card.onclick = () => openPage(id);
+        card.innerHTML = `
+          <div>
+            <span class="page-card-code">${p.code}</span>
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="page-card-meta">
+            <span>${s.answered} / ${s.total} بند</span>
+            <span>${s.pct}%</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      updateGlobalBar();
+    }
+
+    function renderPagesStrip() {
+      const strip = document.getElementById('pages-strip');
+      strip.innerHTML = '';
+      PAGE_IDS.forEach((id) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'page-pill ' + (id === state.activePage ? 'active' : '');
+        btn.textContent = PAGES[id].code;
+        btn.onclick = () => openPage(id);
+        strip.appendChild(btn);
+      });
+    }
+
+    function renderPageHeader() {
+      const pid = state.activePage;
+      const p = PAGES[pid];
+      const s = getPageStats(pid);
+      document.getElementById('page-header').innerHTML = `
+        <div>
+          <h2>${p.title}</h2>
+          <p>${p.desc}</p>
+        </div>
+        <div class="summary-pills">
+          <span class="summary-pill">المحلول: ${s.answered} / ${s.total}</span>
+          <span class="summary-pill">الصحيح: ${s.correct}</span>
+          <span class="summary-pill">الإنجاز: ${s.pct}%</span>
+        </div>
+      `;
+    }
+
+    function renderTabsBar() {
+      const activeTab = state.tabs[state.activePage] || 'mcq';
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === activeTab);
+      });
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === state.filter);
+      });
+    }
+
+    function renderQuestions() {
+      const pid = state.activePage;
+      const p = PAGES[pid];
+      const ps = state.pages[pid];
+      const tab = state.tabs[pid] || 'mcq';
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      if (tab === 'mcq') {
+        p.mcq.forEach((q, idx) => {
+          const chosen = ps.mcq[idx];
+          const isAnswered = typeof chosen === 'number';
+          const isCorrect = isAnswered && chosen === q.correct;
+          if (state.filter === 'unanswered' && isAnswered) return;
+          if (state.filter === 'wrong' && (!isAnswered || isCorrect)) return;
+
+          const shuffled = deterministicShuffle(
+            q.options.map((text, origIdx) => ({ text, origIdx })),
+            pid + '_' + q.id
+          );
+
+          const card = document.createElement('div');
+          card.className = 'q-card';
+          card.innerHTML = `<div class="q-title">${idx + 1}. ${q.q}</div>`;
+
+          const grid = document.createElement('div');
+          grid.className = 'options-grid';
+
+          shuffled.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-btn';
+            btn.textContent = opt.text;
+            if (isAnswered) {
+              if (opt.origIdx === q.correct) btn.classList.add('correct');
+              else if (opt.origIdx === chosen) btn.classList.add('wrong');
+            }
+            btn.onclick = () => {
+              ps.mcq[idx] = opt.origIdx;
+              saveState();
+              renderAllPage();
+            };
+            grid.appendChild(btn);
+          });
+
+          card.appendChild(grid);
+          if (isAnswered) {
+            const fb = document.createElement('div');
+            fb.className = 'feedback ' + (isCorrect ? 'ok' : 'bad');
+            fb.textContent = (isCorrect ? 'إجابة صحيحة! ' : 'إجابة غير صحيحة. ') + q.explain;
+            card.appendChild(fb);
+          }
+          container.appendChild(card);
+        });
+      } else if (tab === 'tf') {
+        p.tf.forEach((q, idx) => {
+          const chosen = ps.tf[idx];
+          const isAnswered = typeof chosen === 'boolean';
+          const isCorrect = isAnswered && chosen === q.correct;
+          if (state.filter === 'unanswered' && isAnswered) return;
+          if (state.filter === 'wrong' && (!isAnswered || isCorrect)) return;
+
+          const card = document.createElement('div');
+          card.className = 'q-card';
+          card.innerHTML = `<div class="q-title">${idx + 1}. ${q.q}</div>`;
+
+          const grid = document.createElement('div');
+          grid.className = 'options-grid';
+
+          [
+            { val: true, label: 'صح' },
+            { val: false, label: 'خطأ' }
+          ].forEach((item) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-btn';
+            btn.textContent = item.label;
+            if (isAnswered) {
+              if (item.val === q.correct) btn.classList.add('correct');
+              else if (item.val === chosen) btn.classList.add('wrong');
+            }
+            btn.onclick = () => {
+              ps.tf[idx] = item.val;
+              saveState();
+              renderAllPage();
+            };
+            grid.appendChild(btn);
+          });
+
+          card.appendChild(grid);
+          if (isAnswered) {
+            const fb = document.createElement('div');
+            fb.className = 'feedback ' + (isCorrect ? 'ok' : 'bad');
+            fb.textContent = (isCorrect ? 'صحيح! ' : 'غير صحيح. ') + q.explain;
+            card.appendChild(fb);
+          }
+          container.appendChild(card);
+        });
+      } else {
+        const opts = deterministicShuffle(p.matchOptions, pid + '_match_opts');
+        p.matching.forEach((m) => {
+          const val = ps.match[m.id] || '';
+          const isOk = ps.matchChecked && val === m.expectedKey;
+          const isBad = ps.matchChecked && val !== m.expectedKey;
+          if (state.filter === 'unanswered' && val) return;
+          if (state.filter === 'wrong' && !isBad) return;
+
+          const row = document.createElement('div');
+          row.className = 'match-row';
+
+          const prompt = document.createElement('div');
+          prompt.style.fontWeight = '800';
+          prompt.textContent = m.prompt;
+
+          const select = document.createElement('select');
+          select.className = 'match-select' + (isOk ? ' ok' : isBad ? ' bad' : '');
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = '— اختر المطابقة أو التصنيف —';
+          select.appendChild(defOpt);
+
+          opts.forEach((o) => {
+            const op = document.createElement('option');
+            op.value = o.key;
+            op.textContent = o.label;
+            if (o.key === val) op.selected = true;
+            select.appendChild(op);
+          });
+
+          select.onchange = () => {
+            ps.match[m.id] = select.value;
+            ps.matchChecked = false;
+            saveState();
+            updateGlobalBar();
+            renderPageHeader();
+          };
+
+          row.appendChild(prompt);
+          row.appendChild(select);
+          container.appendChild(row);
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'match-actions';
+
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'btn btn-primary';
+        checkBtn.textContent = 'تحقق من المطابقة والتصنيف';
+        checkBtn.onclick = () => {
+          let score = 0;
+          p.matching.forEach((m) => {
+            if (ps.match[m.id] === m.expectedKey) score++;
+          });
+          ps.matchScore = score;
+          ps.matchChecked = true;
+          saveState();
+          renderAllPage();
+        };
+
+        actions.appendChild(checkBtn);
+        if (ps.matchChecked) {
+          const badge = document.createElement('span');
+          badge.className = 'summary-pill';
+          badge.textContent = 'نتيجة المطابقة: ' + ps.matchScore + ' / ' + p.matching.length;
+          actions.appendChild(badge);
+        }
+        container.appendChild(actions);
+      }
+
+      if (!container.children.length) {
+        container.innerHTML = '<div class="q-card" style="text-align:center;color:var(--muted);font-weight:700;">لا توجد بنود مطابقة للفلتر الحالي في هذا التبويب.</div>';
+      }
+    }
+
+    function renderAllPage() {
+      applyTheme(state.activePage);
+      renderPagesStrip();
+      renderPageHeader();
+      renderTabsBar();
+      renderQuestions();
+      updateGlobalBar();
+    }
+
+    window.goHome = function () {
+      state.view = 'home';
+      saveState();
+      renderHome();
+    };
+
+    window.openPage = function (pid) {
+      if (!PAGES[pid]) return;
+      state.view = 'page';
+      state.activePage = pid;
+      saveState();
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('page-view').classList.remove('hidden');
+      renderAllPage();
+    };
+
+    window.switchTab = function (tab) {
+      state.tabs[state.activePage] = tab;
+      saveState();
+      renderAllPage();
+    };
+
+    window.setFilter = function (filter) {
+      state.filter = filter;
+      saveState();
+      renderAllPage();
+    };
+
+    window.openResetModal = function () {
+      document.getElementById('reset-modal').classList.add('open');
+    };
+
+    window.closeResetModal = function () {
+      document.getElementById('reset-modal').classList.remove('open');
+    };
+
+    window.confirmReset = function () {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      closeResetModal();
+      renderHome();
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'page') return;
+      const idx = PAGE_IDS.indexOf(state.activePage);
+      if (e.key === 'ArrowLeft' && idx < PAGE_IDS.length - 1) {
+        openPage(PAGE_IDS[idx + 1]);
+      } else if (e.key === 'ArrowRight' && idx > 0) {
+        openPage(PAGE_IDS[idx - 1]);
+      }
+    });
+
+    if (state.view === 'page') {
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('page-view').classList.remove('hidden');
+      renderAllPage();
+    } else {
+      renderHome();
+    }
+  })();
+  </script>
+</body>
+</html>
